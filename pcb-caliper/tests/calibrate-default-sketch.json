@@ -1,0 +1,53 @@
+{
+  "entry": "calibrate",
+  "design": "fixtures/synthetic.sc",
+  "params": {
+    "canvas": "BoardPhoto",
+    "known_length": 30,
+    "known_span": "overall_width"
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "calibrated": {
+          "canvas": "BoardPhoto",
+          "canvas_width_mm": 40,
+          "canvas_height_mm": 30,
+          "canvas_center_mm": [-20, 15],
+          "canvas_bottom_right_mm": [0, 0],
+          "canvas_angle_deg": 0,
+          "sketch_origin_mm": [-35, 5],
+          "mm_per_px": 0.1,
+          "known_length_mm": 30,
+          "known_span": "overall_width"
+        },
+        "trace": {
+          "method": "native_primitives",
+          "name": "Measured outline",
+          "sketch": 2,
+          "lines": 4,
+          "arcs": 0,
+          "circles": 1,
+          "curves": 5,
+          "profiles": 2,
+          "dof": 0,
+          "status": "solved",
+          "plan": {
+            "origin_mm": [-35, 5],
+            "width_mm": 30,
+            "height_mm": 15,
+            "body_mm": {"left": 0, "right": 30, "bottom": 0, "top": 15},
+            "tabs": [],
+            "notches": [],
+            "holes": [{"center": [15, 7.5], "diameter": 4.089}]
+          }
+        }
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

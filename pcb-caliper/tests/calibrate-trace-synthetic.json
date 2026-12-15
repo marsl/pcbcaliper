@@ -1,0 +1,51 @@
+{
+  "entry": "calibrate",
+  "design": "fixtures/synthetic.sc",
+  "params": {
+    "canvas": "BoardPhoto",
+    "known_length": 30,
+    "known_span": "overall_width",
+    "trace": true,
+    "sketch": "Traced board"
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "calibrated": {
+          "canvas": "BoardPhoto",
+          "canvas_width_mm": 40,
+          "canvas_height_mm": 30,
+          "canvas_center_mm": [-20, 15],
+          "canvas_bottom_right_mm": [0, 0],
+          "sketch_origin_mm": [-35, 5],
+          "mm_per_px": 0.1,
+          "known_length_mm": 30,
+          "known_span": "overall_width"
+        },
+        "measurement": {
+          "image": {"file": "BoardPhoto", "width_px": 400, "height_px": 300},
+          "outline": {"overall": {"width_mm": 30, "height_mm": 15}, "area_mm2": 450.0},
+          "features_total": 1,
+          "round_count": 1
+        },
+        "trace": {
+          "method": "native_primitives",
+          "name": "Traced board",
+          "sketch": 2,
+          "lines": 4,
+          "arcs": 0,
+          "circles": 1,
+          "curves": 5,
+          "profiles": 2,
+          "dof": 0,
+          "status": "solved"
+        }
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

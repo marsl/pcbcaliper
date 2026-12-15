@@ -1,0 +1,15 @@
+{
+  "entry": "calibrate",
+  "params": {
+    "canvas": "",
+    "known_length": 40
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "error": "unsupported",
+    "message": "no imported canvas"
+  }
+}

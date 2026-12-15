@@ -1,0 +1,16 @@
+{
+  "entry": "calibrate",
+  "design": "fixtures/board.sc",
+  "params": {
+    "canvas": "Nope",
+    "known_length": 40
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Canvas1"
+  }
+}

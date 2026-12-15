@@ -1,0 +1,156 @@
+{
+  "id": "pcb-caliper",
+  "name": "PCB Caliper",
+  "version": "0.3.0",
+  "description": "Measures the imported canvas from one known dimension (optionally refined by a known height), aligns canvas and sketch, and rebuilds a clean, fully constrained native sketch.",
+  "min_host_version": "0.65.0",
+  "capabilities": ["commands@0.2", "ui@0.1"],
+  "runtime": {
+    "module": "pcb-caliper.wasm",
+    "commands": [
+      "document.inspect",
+      "file.save",
+      "canvas.edit",
+      "canvas.to_sketch",
+      "sketch.create",
+      "sketch.arc.center_point",
+      "sketch.line",
+      "sketch.circle.center",
+      "sketch.auto_constrain",
+      "sketch.solve",
+      "sketch.finish"
+    ],
+    "entries": [
+      {
+        "name": "calibrate",
+        "effect": "edit",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Measure & create sketch",
+          "x-solidcraft-preview": false,
+          "properties": {
+            "canvas": {
+              "type": "string",
+              "title": "Canvas",
+              "default": "Canvas1",
+              "description": "Name or id of the imported canvas in the open design. Leave empty to use the first visible canvas."
+            },
+            "known_length": {
+              "type": "number",
+              "title": "Known length",
+              "default": 40,
+              "minimum": 0.001,
+              "unit": "mm",
+              "description": "One measured length on the real object."
+            },
+            "known_span": {
+              "type": "string",
+              "title": "Known length spans",
+              "default": "overall_width",
+              "oneOf": [
+                {"const": "overall_width", "title": "Overall width (outer silhouette)"},
+                {"const": "overall_height", "title": "Overall height (outer silhouette)"},
+                {"const": "overall_longest", "title": "Overall longest side"},
+                {"const": "overall_shortest", "title": "Overall shortest side"},
+                {"const": "main_width", "title": "Main body width (without tabs)"},
+                {"const": "main_height", "title": "Main body height (without tabs)"},
+                {"const": "main_longest", "title": "Main body longest side"},
+                {"const": "main_shortest", "title": "Main body shortest side"}
+              ]
+            },
+            "known_height": {
+              "type": "number",
+              "title": "Known height (optional)",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm",
+              "description": "Optional second known dimension (e.g. overall height) to refine the scale; 0 = not used."
+            },
+            "known_height_span": {
+              "type": "string",
+              "title": "Known height spans",
+              "default": "overall_height",
+              "oneOf": [
+                {"const": "overall_height", "title": "Overall height (outer silhouette)"},
+                {"const": "overall_width", "title": "Overall width (outer silhouette)"},
+                {"const": "overall_longest", "title": "Overall longest side"},
+                {"const": "overall_shortest", "title": "Overall shortest side"},
+                {"const": "main_height", "title": "Main body height (without tabs)"},
+                {"const": "main_width", "title": "Main body width (without tabs)"},
+                {"const": "main_longest", "title": "Main body longest side"},
+                {"const": "main_shortest", "title": "Main body shortest side"}
+              ]
+            },
+            "tolerance": {
+              "type": "number",
+              "title": "Background tolerance",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 300,
+              "description": "Colour distance from the background (0–441). Higher values treat more light shading and metal pads as background."
+            },
+            "min_feature": {
+              "type": "number",
+              "title": "Smallest reported feature",
+              "default": 1.0,
+              "minimum": 0.05,
+              "unit": "mm",
+              "description": "Openings smaller than this equivalent diameter are left out."
+            },
+            "trace": {
+              "type": "boolean",
+              "title": "Rebuild clean sketch",
+              "default": true,
+              "description": "Build a native sketch from lines, circular arcs and full circles (tabs, semicircular notches, mounting holes) and fully constrain it. Turn off to only adjust the canvas."
+            },
+            "sketch": {
+              "type": "string",
+              "title": "Sketch name",
+              "default": "Measured outline",
+              "minLength": 1,
+              "x-solidcraft-visible-when": {"field": "trace", "eq": true}
+            }
+          }
+        },
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Measure & create sketch"}]
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [{
+        "id": "measure",
+        "title": "PCB Caliper",
+        "zones": ["right", "bottom"],
+        "layout": {
+          "root": 0,
+          "nodes": [
+            {"widget": {"group": [1, 2]}},
+            {"widget": {"table": {
+              "bind": "/rows",
+              "row_id": "id",
+              "columns": [
+                {"key": "item", "label": "Measurement", "unit": null},
+                {"key": "value", "label": "Value", "unit": null},
+                {"key": "x", "label": "X", "unit": null},
+                {"key": "y", "label": "Y", "unit": null},
+                {"key": "note", "label": "Note", "unit": null}
+              ],
+              "select": "none",
+              "on_select": null,
+              "on_edit": null
+            }}},
+            {"widget": {"text": "The canvas and sketch are aligned; the canvas bottom-right corner sits at the coordinate origin. Values are in mm."}}
+          ]
+        }
+      }],
+      "workspaces": []
+    },
+    "limits": {"fuel": 20000000000, "memory_mib": 64, "deadline_ms": 30000},
+    "permissions": {
+      "command_groups": ["file"],
+      "files": [{"name": "work", "read": true, "write": true}]
+    }
+  }
+}

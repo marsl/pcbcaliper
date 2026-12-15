@@ -1,0 +1,39 @@
+{
+  "entry": "calibrate",
+  "design": "fixtures/board.sc",
+  "params": {
+    "canvas": "Canvas1",
+    "known_length": 20,
+    "known_span": "main_height",
+    "trace": false
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "calibrated": {
+          "canvas": "Canvas1",
+          "canvas_width_mm": 52.239,
+          "canvas_height_mm": 39.179,
+          "canvas_center_mm": [-26.119, 19.59],
+          "canvas_bottom_right_mm": [0, 0],
+          "sketch_origin_mm": [-47.761, 8.284],
+          "mm_per_px": 0.074627,
+          "known_length_mm": 20,
+          "known_span": "main_height"
+        },
+        "measurement": {
+          "outline": {
+            "overall": {"width_mm": 41.94, "height_mm": 23.731},
+            "main": {"width_mm": 40, "height_mm": 20}
+          }
+        },
+        "trace": null
+      }
+    },
+    "tolerance": 0.003
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "entry": "calibrate",
+  "design": "fixtures/board-l298p.sc",
+  "params": {
+    "known_length": 40,
+    "known_span": "overall_width"
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "calibrated": {
+          "canvas": "Canvas1",
+          "canvas_width_mm": 86.957,
+          "canvas_height_mm": 86.957,
+          "canvas_center_mm": [-43.478, 43.478],
+          "canvas_bottom_right_mm": [0, 0],
+          "canvas_angle_deg": 0,
+          "sketch_origin_mm": [-63.478, 15.543],
+          "image_width_px": 800,
+          "image_height_px": 800,
+          "mm_per_px": 0.108696,
+          "known_length_mm": 40,
+          "known_span": "overall_width"
+        },
+        "measurement": {
+          "image": {"file": "Canvas1", "width_px": 800, "height_px": 800},
+          "clean_sketch": {"arcs": 10, "circles": 5, "tabs": 5, "notches": 5},
+          "outline": {
+            "overall": {"width_mm": 40, "height_mm": 58.043},
+            "main": {"width_mm": 36.196, "height_mm": 54.348}
+          }
+        },
+        "trace": {
+          "method": "native_primitives",
+          "name": "Measured outline",
+          "sketch": 2,
+          "lines": 14,
+          "arcs": 10,
+          "circles": 5,
+          "curves": 29,
+          "profiles": 6,
+          "dof": 0,
+          "status": "solved",
+          "plan": {
+            "origin_mm": [-63.478, 15.543],
+            "width_mm": 36.196,
+            "height_mm": 54.348,
+            "body_mm": {"left": 1.739, "right": 37.935, "bottom": 1.739, "top": 56.087},
+            "holes": [
+              {"center": [37.935, 46.919], "diameter": 2.08},
+              {"center": [37.935, 10.69], "diameter": 2.08},
+              {"center": [1.739, 28.876], "diameter": 2.08},
+              {"center": [10.69, 1.739], "diameter": 2.08},
+              {"center": [10.888, 56.087], "diameter": 2.08}
+            ]
+          }
+        }
+      }
+    },
+    "tolerance": 0.003
+  }
+}

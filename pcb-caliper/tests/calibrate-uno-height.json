@@ -1,0 +1,86 @@
+{
+  "entry": "calibrate",
+  "design": "fixtures/board-uno.sc",
+  "params": {
+    "known_length": 68.6,
+    "known_span": "overall_width",
+    "known_height": 53.4,
+    "known_height_span": "overall_height"
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "calibrated": {
+          "canvas": "Canvas1",
+          "canvas_width_mm": 78.824,
+          "canvas_height_mm": 59.617,
+          "canvas_center_mm": [-39.412, 29.808],
+          "canvas_bottom_right_mm": [0, 0],
+          "canvas_angle_deg": 0,
+          "sketch_origin_mm": [-76.412, 4.157],
+          "image_width_px": 948,
+          "image_height_px": 717,
+          "mm_per_px": 0.083147,
+          "known_length_mm": 68.6,
+          "known_span": "overall_width"
+        },
+        "measurement": {
+          "image": {"file": "Canvas1", "width_px": 948, "height_px": 717},
+          "calibration": {
+            "known_length_mm": 68.6,
+            "known_span": "overall_width",
+            "reference_px": 826,
+            "known_height_mm": 53.4,
+            "known_height_span": "overall_height",
+            "height_reference_px": 641,
+            "height_mm_per_px": 0.083307,
+            "scale_difference_percent": 0.309,
+            "mm_per_px": 0.083147,
+            "calibrated_image_width_mm": 78.824
+          },
+          "clean_sketch": {"arcs": 0, "circles": 4, "tabs": 0, "notches": 0},
+          "features_total": 4,
+          "round_count": 4,
+          "irregular_count": 0,
+          "outline": {
+            "overall": {"width_mm": 68.68, "height_mm": 53.297},
+            "main": {"width_mm": 68.513, "height_mm": 53.297},
+            "area_mm2": 3505.88
+          }
+        },
+        "trace": {
+          "method": "native_primitives",
+          "name": "Measured outline",
+          "sketch": 2,
+          "lines": 13,
+          "arcs": 0,
+          "circles": 4,
+          "curves": 17,
+          "profiles": 5,
+          "dof": 0,
+          "status": "solved",
+          "plan": {
+            "origin_mm": [-76.412, 4.157],
+            "outline": "contour_polygon",
+            "width_mm": 68.68,
+            "height_mm": 53.297,
+            "body_mm": {"left": 0, "right": 68.68, "bottom": 0, "top": 53.297},
+            "tabs": [],
+            "notches": [],
+            "holes": [
+              {"center": [53.291, 50.87], "diameter": 3.138},
+              {"center": [2.548, 35.705], "diameter": 3.102},
+              {"center": [2.557, 7.772], "diameter": 3.133},
+              {"center": [54.584, 2.729], "diameter": 3.143}
+            ]
+          }
+        }
+      }
+    },
+    "tolerance": 0.004
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "entry": "calibrate",
+  "design": "fixtures/board.sc",
+  "params": {
+    "canvas": "Canvas1",
+    "known_length": 40,
+    "known_span": "overall_width"
+  },
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [{"name": "work", "read": true, "write": true}]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "calibrated": {
+          "canvas": "Canvas1",
+          "canvas_width_mm": 49.822,
+          "canvas_height_mm": 37.367,
+          "canvas_center_mm": [-24.911, 18.683],
+          "canvas_bottom_right_mm": [0, 0],
+          "canvas_angle_deg": 0,
+          "sketch_origin_mm": [-45.552, 7.9],
+          "image_width_px": 700,
+          "image_height_px": 525,
+          "mm_per_px": 0.071174,
+          "known_length_mm": 40,
+          "known_span": "overall_width"
+        },
+        "measurement": {
+          "image": {"file": "Canvas1", "width_px": 700, "height_px": 525},
+          "clean_sketch": {"arcs": 6, "circles": 3, "tabs": 3, "notches": 3},
+          "features_total": 3,
+          "round_count": 3,
+          "irregular_count": 0,
+          "outline": {
+            "overall": {"width_mm": 40, "height_mm": 22.633},
+            "main": {"width_mm": 38.149, "height_mm": 19.075},
+            "area_mm2": 708.94
+          }
+        },
+        "trace": {
+          "method": "native_primitives",
+          "name": "Measured outline",
+          "sketch": 3,
+          "lines": 10,
+          "arcs": 6,
+          "circles": 3,
+          "curves": 19,
+          "profiles": 4,
+          "dof": 0,
+          "status": "solved",
+          "plan": {
+            "origin_mm": [-45.552, 7.9],
+            "width_mm": 38.149,
+            "height_mm": 19.075,
+            "body_mm": {"left": 1.779, "right": 39.929, "bottom": 1.851, "top": 20.925},
+            "holes": [
+              {"center": [30.357, 1.851], "diameter": 2.262},
+              {"center": [1.779, 11.51], "diameter": 2.262},
+              {"center": [30.479, 20.925], "diameter": 2.262}
+            ],
+            "notches": [
+              {"center": [11.327, 20.925], "radius": 2.451},
+              {"center": [11.207, 1.851], "radius": 2.384},
+              {"center": [39.929, 11.312], "radius": 2.425}
+            ],
+            "tabs": [
+              {"center": [30.357, 1.851], "radius": 1.802},
+              {"center": [1.779, 11.51], "radius": 1.797},
+              {"center": [30.479, 20.925], "radius": 1.784}
+            ]
+          }
+        }
+      }
+    },
+    "tolerance": 0.003
+  }
+}

@@ -1,0 +1,10 @@
+# Internal notes (not for publication)
+README.internal.md
+
+# Local build output, working copies and packaged archive
+pcb-caliper-src/target/
+.pcb-caliper-work/
+pcb-caliper.zip
+
+# OS files
+.DS_Store

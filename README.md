@@ -3,6 +3,8 @@
 A SolidCraft plugin that measures an imported canvas image from one known dimension, calibrates
 and aligns canvas and sketch, and rebuilds the object as a clean, fully constrained native sketch.
 
+![PCB Caliper result in SolidCraft](docs/images/result.jpg)
+
 ## Concepts
 
 - **Canvas as source** – The plugin reads the image embedded in the open design's canvas (default
@@ -30,6 +32,28 @@ and aligns canvas and sketch, and rebuilds the object as a clean, fully constrai
 5. The existing canvas is calibrated/aligned and a sketch named `Measured outline` is created.
    Turn off **Rebuild clean sketch** to only adjust the canvas.
 
+Before running, the panel is empty and the imported canvas is still at its default scale:
+
+![Canvas before measuring](docs/images/canvas.jpg)
+
+## Dialog options
+
+![Measure & create sketch dialog](docs/images/options.png)
+
+- **Canvas** – Name or id of the imported canvas (default `Canvas1`; empty = first visible canvas).
+- **Known length / Known length spans** – Required reference dimension in mm and which span it
+  refers to (`overall_width`, `overall_height`, `overall_longest`, `overall_shortest`,
+  `main_width`, `main_height`, `main_longest`, `main_shortest`).
+- **Known height (optional) / Known height spans** – Optional second known dimension in mm
+  (`0` = off) to refine the scale; default span is `overall_height`.
+- **Background tolerance** – Colour distance from the background (0–441, default `100`). Higher
+  values treat more light shading and metal pads as background.
+- **Smallest reported feature** – Openings smaller than this equivalent diameter (default `1.0`
+  mm) are ignored.
+- **Rebuild clean sketch** – On by default: build the aligned native sketch. Turn off to only
+  calibrate/align the canvas.
+- **Sketch name** – Name of the generated sketch (default `Measured outline`).
+
 ## Limitations & contrast
 
 - Use a straight top-down photo or scan on a plain background with **clear contrast** between
@@ -41,8 +65,8 @@ and aligns canvas and sketch, and rebuilds the object as a clean, fully constrai
   polygon. Hidden or occluded edges are not reconstructed.
 - 2D only: perspective/rotation are not corrected, and board thickness (e.g. 3D height) is not
   inferred. The canvas must lie on the XY plane and should not be flipped.
-- A round `PCB Caliper` panel entry may be reported even if a hole is a bright pad; `Smallest
-  reported feature`, `Background tolerance`, and `Known height` help tune the result.
+- A round opening may be reported even if a hole is a bright pad; `Smallest reported feature`,
+  `Background tolerance`, and `Known height` help tune the result.
 
 ## Build & test
 
@@ -60,4 +84,4 @@ cd pcb-caliper && zip -r ../pcb-caliper.zip plugin.json pcb-caliper.wasm && cd .
 ```
 
 Repository layout: `pcb-caliper/` (installable package + tests/fixtures),
-`pcb-caliper-src/` (Rust source and WIT).
+`pcb-caliper-src/` (Rust source and WIT), `docs/images/` (README screenshots).

@@ -85,3 +85,7 @@ cd pcb-caliper && zip -r ../pcb-caliper.zip plugin.json pcb-caliper.wasm && cd .
 
 Repository layout: `pcb-caliper/` (installable package + tests/fixtures),
 `pcb-caliper-src/` (Rust source and WIT), `docs/images/` (README screenshots).
+
+## License
+
+MIT License – see [LICENSE](LICENSE).

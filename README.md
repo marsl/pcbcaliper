@@ -41,11 +41,11 @@ Before running, the panel is empty and the imported canvas is still at its defau
 ![Measure & create sketch dialog](docs/images/options.png)
 
 - **Canvas** – Name or id of the imported canvas (default `Canvas1`; empty = first visible canvas).
-- **Known length / Known length spans** – Required reference dimension in mm and which span it
-  refers to (`overall_width`, `overall_height`, `overall_longest`, `overall_shortest`,
-  `main_width`, `main_height`, `main_longest`, `main_shortest`).
+- **Known length / Known length spans** – Required reference dimension in mm and which measured
+  span that dimension corresponds to (see the span table below).
 - **Known height (optional) / Known height spans** – Optional second known dimension in mm
-  (`0` = off) to refine the scale; default span is `overall_height`.
+  (`0` = off) and the span it corresponds to (default `overall_height`). Both known dimensions are
+  combined into one isotropic scale.
 - **Background tolerance** – Colour distance from the background (0–441, default `100`). Higher
   values treat more light shading and metal pads as background.
 - **Smallest reported feature** – Openings smaller than this equivalent diameter (default `1.0`
@@ -53,6 +53,31 @@ Before running, the panel is empty and the imported canvas is still at its defau
 - **Rebuild clean sketch** – On by default: build the aligned native sketch. Turn off to only
   calibrate/align the canvas.
 - **Sketch name** – Name of the generated sketch (default `Measured outline`).
+
+### What do the span options mean?
+
+`overall_*` uses the complete outer silhouette (including protruding tabs, ears or lugs).
+`main_*` uses the dominant main-body rectangle, ignoring protruding tabs. `width` and `height`
+are horizontal/vertical image directions; `longest`/`shortest` are the larger/smaller of the two
+(useful when the board may be rotated 90°).
+
+| Option | Measured extent used as reference |
+| --- | --- |
+| `overall_width` | Full silhouette width, including tabs/ears |
+| `overall_height` | Full silhouette height, including tabs/ears |
+| `overall_longest` | Larger of `overall_width` and `overall_height` |
+| `overall_shortest` | Smaller of `overall_width` and `overall_height` |
+| `main_width` | Width of the main body, without protruding tabs |
+| `main_height` | Height of the main body, without protruding tabs |
+| `main_longest` | Larger of `main_width` and `main_height` |
+| `main_shortest` | Smaller of `main_width` and `main_height` |
+
+Example: the Grove board measures about 40.0 × 22.6 mm overall, but its main body is about
+38.2 × 19.1 mm. If the datasheet says "40 mm length", use `overall_width = 40`. If it says
+"20 mm body height", use `main_height = 20`. If orientation is unknown, `overall_longest` or
+`overall_shortest` is orientation-independent. The chosen span is scaled to the known value; all
+other measurements are derived from that scale. With `Known height` you can supply a second span,
+e.g. `overall_width = 40` and `main_height = 20`.
 
 ## Limitations & contrast
 

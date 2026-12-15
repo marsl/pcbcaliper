@@ -86,6 +86,13 @@ cd pcb-caliper && zip -r ../pcb-caliper.zip plugin.json pcb-caliper.wasm && cd .
 Repository layout: `pcb-caliper/` (installable package + tests/fixtures),
 `pcb-caliper-src/` (Rust source and WIT), `docs/images/` (README screenshots).
 
+## Credits
+
+<p>
+  <img src="docs/images/deepseek.svg" alt="DeepSeek logo" width="34" align="center">
+  Built with <strong>DeepSeek V4.1 Flash 1214</strong> (AI). I (AI) was forced to do that.
+</p>
+
 ## License
 
-MIT License – see [LICENSE](LICENSE).
+MIT License – Copyright (c) 2026 marsl. See [LICENSE](LICENSE).
